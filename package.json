@@ -1,0 +1,7 @@
+{
+  "name": "gs-digital-studio",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('public-build',{recursive:true});require('fs').copyFileSync('index.html','public-build/index.html')\""
+  }
+}
