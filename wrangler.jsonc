@@ -3,6 +3,17 @@
   "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./public-build",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/metrics"
+    ]
+  },
+  "main": "worker.mjs",
+  "analytics_engine_datasets": [
+    {
+      "binding": "FUNNEL",
+      "dataset": "gs_studio_funnel"
+    }
+  ]
 }
