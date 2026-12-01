@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gs-digital-studio.contactgsdigitalstudio.workers.dev/sitemap.xml

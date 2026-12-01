@@ -1,41 +1,23 @@
-# GS Digital Studio — Deployment Runbook
+# GS Digital Studio deployment
 
-## Source of truth
+- Production Worker: [GS Digital Studio](https://gs-digital-studio.contactgsdigitalstudio.workers.dev/)
+- Source: `index.html` contains the Bootstrap layout, inline custom CSS and scripts. Local Bootstrap and WebP files live in `assets/`.
+- Build: `npm run build` generates `public-build/` for Cloudflare Workers Static Assets.
+- Contact: the existing Formspree endpoint processes inquiries after the visitor gives consent and submits.
 
-- GitHub: https://github.com/gsalviatti/gs-digital-studio
-- Website: `index.html` (single-file Bootstrap with inline CSS and JS)
-- Formspree: `https://formspree.io/f/mdegblpa`
-- Business inbox: contactgsdigitalstudio@gmail.com
+GitHub pushes and Cloudflare deployments are separate. Deploy the built assets to the existing Worker in the studio's Cloudflare account. Verify the public URL, language toggle, gallery and project builder after publishing.
 
-## Current Cloudflare hosting
+The three demos have independent GitHub repositories and Workers. Their production URLs are listed in the gallery. Demo interactions use fictional data and do not create bookings.
 
-- Worker script: `gs-digital-studio`
-- Account workers.dev subdomain: `gsalviatti-studio`
-- Expected URL: https://gs-digital-studio.gsalviatti-studio.workers.dev/
-- First API deployment 2026-11-25, version `e05056aa-a487-42de-9a45-6c05af186a04`
-- Cloudflare API reported 100% traffic to that version and script subdomain enabled.
-- External HTTP/browser verification was not possible from the assistant's environment at deployment time. Verify the URL manually.
+## Rollback
 
-## GitHub / Cloudflare synchronization
+The previous studio source is preserved at `rollback/pre-studio-v2`, commit `92937839b0480060b259f2a6c1ad920c2f96da2b`. The previous Cloudflare versions are also retained.
 
-**Important:** Git-based continuous deployment is **not configured**. The attempt to attach the GitHub repository to Cloudflare Pages failed due to a Cloudflare Pages Git installation error (8000011). The current Worker contains a copy of the HTML from GitHub embedded in the Worker script. Future pushes to GitHub **will not update Cloudflare automatically**.
+| Worker | Previous version ID |
+|---|---|
+| gs-digital-studio | `6e343be6-a65c-441e-b0f5-6430e53ca510` |
+| forma-fitness-studio | `98df4ee5-fd61-4769-9662-6c419d614dc1` |
+| casa-oliva-hotel | `fb3c1f14-4eef-4f0e-8ff4-c8a3dd9303e0` |
+| revenue-intelligence | `29c3f39b-82dc-4362-b843-8693d5e4a1fd` |
 
-For later updates, either:
-1. Repair the Cloudflare Pages GitHub installation and move to an automated Git deploy, **or**
-2. Redeploy the updated HTML into the Worker from this repository. Do not assume changes are live until Cloudflare confirms deployment and the public URL is retested.
-
-## Production verification checklist
-
-- [ ] Public HTTPS URL loads and displays GS Digital Studio
-- [ ] EN and PT navigation/labels/pricing work
-- [ ] Mobile view works, no horizontal overflow
-- [ ] Visto Certo, Following Gabi and professional portfolio links open
-- [ ] Formspree test inquiry submits successfully on the hosted domain
-- [ ] New inquiry appears in Formspree Submissions
-- [ ] Email notification arrives in the studio Gmail inbox
-- [ ] Privacy notice and consent wording reviewed before public marketing
-- [ ] Formspree domain restrictions, if enabled, allow the production domain
-
-## Security
-
-Never commit customer inquiries, passwords, tokens or private information to this public repository. Provider access and billing must remain with the owner.
+For a production rollback, select the previous version in the respective Worker's Deployments tab and restore 100% traffic to it. The Git ref and the Cloudflare production deployment can be restored independently.
